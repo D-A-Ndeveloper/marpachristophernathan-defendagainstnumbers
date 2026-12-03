@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bb4f1jsas82jx"]
+
+[ext_resource type="Script" uid="uid://cgs0dakkolpkb" path="res://Towers/stickfigure_gun/stickfigure_gun.gd" id="1_y7b3c"]
+[ext_resource type="Texture2D" uid="uid://cmvk1vfertn5y" path="res://Towers/stickfigure_gun/stickfigure_gun.png" id="2_grqvt"]
+
+[node name="stickfigure_gunT1" type="Node2D" unique_id=727054624]
+script = ExtResource("1_y7b3c")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=1741656250]
+
+[node name="gun_sprite" type="Sprite2D" parent="Base" unique_id=2121097202 groups=["weapons"]]
+texture = ExtResource("2_grqvt")

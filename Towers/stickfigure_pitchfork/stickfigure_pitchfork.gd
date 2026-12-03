@@ -1,5 +1,1 @@
-extends "res://Towers/stickfigure_pitchfork/stickfigure.gd"
-
-
-
-	
+extends "res://Towers/stickfigure.gd"

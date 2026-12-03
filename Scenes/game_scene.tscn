@@ -1,7 +1,59 @@
 [gd_scene format=3 uid="uid://iwtyerm0qdf8"]
 
+[ext_resource type="Script" uid="uid://cxe3odrot8erg" path="res://Scenes/game_scene.gd" id="1_b6fju"]
 [ext_resource type="PackedScene" uid="uid://co2btof0v3b6h" path="res://Scenes/map_1.tscn" id="1_mlf6e"]
+[ext_resource type="Script" uid="uid://ddgtpnywk1lnt" path="res://Scenes/ui.gd" id="3_2fmhe"]
+[ext_resource type="Texture2D" uid="uid://jdy36klsaexu" path="res://Assets/UI_Images/Buildbar.png" id="3_fiftr"]
+[ext_resource type="Texture2D" uid="uid://cwjkrs5lmlad5" path="res://Towers/stickfigure_pitchfork/stickfigure_pitchfork.png" id="4_1ixah"]
+[ext_resource type="Texture2D" uid="uid://dthgrnnwvlf4l" path="res://Assets/UI_Images/Buildbar2.png" id="4_rgj8m"]
+[ext_resource type="Texture2D" uid="uid://cmvk1vfertn5y" path="res://Towers/stickfigure_gun/stickfigure_gun.png" id="5_1ixah"]
 
 [node name="GameScene" type="Node2D" unique_id=1161502908]
+script = ExtResource("1_b6fju")
 
 [node name="Map1" parent="." unique_id=20824689 instance=ExtResource("1_mlf6e")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1486057716]
+script = ExtResource("3_2fmhe")
+
+[node name="HUD" type="Control" parent="UI" unique_id=1222702226]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BuildBar" type="VBoxContainer" parent="UI/HUD" unique_id=641493615]
+layout_mode = 0
+offset_left = 1024.0
+offset_top = -1.0
+offset_right = 1088.0
+offset_bottom = 194.0
+
+[node name="Stickfigure_pitchfork" type="TextureButton" parent="UI/HUD/BuildBar" unique_id=1675691047 groups=["build_buttons"]]
+layout_mode = 2
+texture_normal = ExtResource("3_fiftr")
+texture_hover = ExtResource("4_rgj8m")
+
+[node name="Icon" type="TextureRect" parent="UI/HUD/BuildBar/Stickfigure_pitchfork" unique_id=1070590981]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 66.0
+offset_bottom = 65.0
+texture = ExtResource("4_1ixah")
+
+[node name="Stickfigure_gun" type="TextureButton" parent="UI/HUD/BuildBar" unique_id=1952700057 groups=["build_buttons"]]
+layout_mode = 2
+texture_normal = ExtResource("3_fiftr")
+texture_hover = ExtResource("4_rgj8m")
+
+[node name="Icon" type="TextureRect" parent="UI/HUD/BuildBar/Stickfigure_gun" unique_id=1068040829]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 69.0
+offset_bottom = 70.0
+texture = ExtResource("5_1ixah")
