@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bofc66jipojs6"]
+
+[ext_resource type="Script" uid="uid://d163p2eo42pu" path="res://Enemies/Enemy_1/enemy_1.gd" id="1_owwpj"]
+[ext_resource type="Texture2D" uid="uid://ctl4asag8vfc2" path="res://Enemies/Enemy_1/enemy1.png" id="2_64yy8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epunl"]
+size = Vector2(26, 53)
+
+[node name="Enemy_1" type="PathFollow2D" unique_id=23494610]
+rotates = false
+script = ExtResource("1_owwpj")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=696159244]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=616489669]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_64yy8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1809639331]
+position = Vector2(-3, 0.5)
+shape = SubResource("RectangleShape2D_epunl")

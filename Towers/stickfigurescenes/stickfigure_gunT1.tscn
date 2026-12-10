@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cgs0dakkolpkb" path="res://Towers/stickfigure_gun/stickfigure_gun.gd" id="1_y7b3c"]
 [ext_resource type="Texture2D" uid="uid://cmvk1vfertn5y" path="res://Towers/stickfigure_gun/stickfigure_gun.png" id="2_grqvt"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7b3c"]
+radius = 100.0
+
 [node name="stickfigure_gunT1" type="Node2D" unique_id=727054624]
 script = ExtResource("1_y7b3c")
 
@@ -10,3 +13,8 @@ script = ExtResource("1_y7b3c")
 
 [node name="gun_sprite" type="Sprite2D" parent="Base" unique_id=2121097202 groups=["weapons"]]
 texture = ExtResource("2_grqvt")
+
+[node name="Range" type="Area2D" parent="." unique_id=1747744616]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=208745960]
+shape = SubResource("CircleShape2D_y7b3c")

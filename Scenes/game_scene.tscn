@@ -32,12 +32,12 @@ offset_top = -1.0
 offset_right = 1088.0
 offset_bottom = 194.0
 
-[node name="Stickfigure_pitchfork" type="TextureButton" parent="UI/HUD/BuildBar" unique_id=1675691047 groups=["build_buttons"]]
+[node name="stickfigure_pitchfork" type="TextureButton" parent="UI/HUD/BuildBar" unique_id=1675691047 groups=["build_buttons"]]
 layout_mode = 2
 texture_normal = ExtResource("3_fiftr")
 texture_hover = ExtResource("4_rgj8m")
 
-[node name="Icon" type="TextureRect" parent="UI/HUD/BuildBar/Stickfigure_pitchfork" unique_id=1070590981]
+[node name="Icon" type="TextureRect" parent="UI/HUD/BuildBar/stickfigure_pitchfork" unique_id=1070590981]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 1.0
@@ -45,12 +45,12 @@ offset_right = 66.0
 offset_bottom = 65.0
 texture = ExtResource("4_1ixah")
 
-[node name="Stickfigure_gun" type="TextureButton" parent="UI/HUD/BuildBar" unique_id=1952700057 groups=["build_buttons"]]
+[node name="stickfigure_gun" type="TextureButton" parent="UI/HUD/BuildBar" unique_id=1952700057 groups=["build_buttons"]]
 layout_mode = 2
 texture_normal = ExtResource("3_fiftr")
 texture_hover = ExtResource("4_rgj8m")
 
-[node name="Icon" type="TextureRect" parent="UI/HUD/BuildBar/Stickfigure_gun" unique_id=1068040829]
+[node name="Icon" type="TextureRect" parent="UI/HUD/BuildBar/stickfigure_gun" unique_id=1068040829]
 layout_mode = 0
 offset_left = 5.0
 offset_top = 6.0

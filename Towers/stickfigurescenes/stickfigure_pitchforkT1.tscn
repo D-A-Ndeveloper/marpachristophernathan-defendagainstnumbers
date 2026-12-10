@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://b7ro13nxm1gp6" path="res://Towers/stickfigure_pitchfork/stickfigure_pitchfork.gd" id="1_ib5f5"]
 [ext_resource type="Texture2D" uid="uid://cwjkrs5lmlad5" path="res://Towers/stickfigure_pitchfork/stickfigure_pitchfork.png" id="2_e11qn"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_epunl"]
+radius = 100.0
+
 [node name="stickfigure_pitchforkT1" type="Node2D" unique_id=199995743]
 script = ExtResource("1_ib5f5")
 
@@ -10,3 +13,11 @@ script = ExtResource("1_ib5f5")
 
 [node name="pitchfork_sprite" type="Sprite2D" parent="Base" unique_id=2018323923]
 texture = ExtResource("2_e11qn")
+
+[node name="Range" type="Area2D" parent="." unique_id=1089919612]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=1431431974]
+shape = SubResource("CircleShape2D_epunl")
+
+[connection signal="body_entered" from="Range" to="." method="_on_range_body_entered"]
+[connection signal="body_shape_exited" from="Range" to="." method="_on_range_body_shape_exited"]
