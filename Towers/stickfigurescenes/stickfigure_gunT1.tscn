@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cgs0dakkolpkb" path="res://Towers/stickfigure_gun/stickfigure_gun.gd" id="1_y7b3c"]
 [ext_resource type="Texture2D" uid="uid://cmvk1vfertn5y" path="res://Towers/stickfigure_gun/stickfigure_gun.png" id="2_grqvt"]
+[ext_resource type="AudioStream" uid="uid://bpujdna26yjm2" path="res://SFX/YTSave.to_YouTube_Media_JZAkxE-eR88_Pew-Sound-Effect_007_vbr.mp3" id="3_grqvt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y7b3c"]
-radius = 100.0
+radius = 200.0
 
 [node name="stickfigure_gunT1" type="Node2D" unique_id=727054624]
 script = ExtResource("1_y7b3c")
@@ -18,3 +19,10 @@ texture = ExtResource("2_grqvt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=208745960]
 shape = SubResource("CircleShape2D_y7b3c")
+
+[node name="FireSound" type="AudioStreamPlayer" parent="." unique_id=1230913298]
+stream = ExtResource("3_grqvt")
+volume_db = -3.0
+
+[connection signal="body_entered" from="Range" to="." method="_on_range_body_entered"]
+[connection signal="body_exited" from="Range" to="." method="_on_range_body_exited"]

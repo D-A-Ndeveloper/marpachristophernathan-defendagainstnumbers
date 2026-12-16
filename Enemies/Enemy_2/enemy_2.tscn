@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dfwgvwhwntgew"]
+
+[ext_resource type="Script" uid="uid://cxehxbro770sx" path="res://Enemies/Enemy_2/enemy_2.gd" id="1_wqm0r"]
+[ext_resource type="Texture2D" uid="uid://bhkk808k6h04t" path="res://Enemies/Enemy_2/enemy2.png" id="2_wqm0r"]
+[ext_resource type="Texture2D" uid="uid://wta8ve7mbsyp" path="res://Assets/UI_Images/HPbar.jpg" id="3_isvci"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epunl"]
+size = Vector2(26, 53)
+
+[node name="Enemy_2" type="PathFollow2D" unique_id=23494610]
+rotates = false
+loop = false
+script = ExtResource("1_wqm0r")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=696159244]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=616489669]
+position = Vector2(0, 1)
+scale = Vector2(0.12778732, 0.12778732)
+texture = ExtResource("2_wqm0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1809639331]
+position = Vector2(-3, 0.5)
+shape = SubResource("RectangleShape2D_epunl")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=2135463021]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 23.0
+offset_bottom = 36.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_isvci")
+texture_progress = ExtResource("3_isvci")
+tint_under = Color(0, 0, 0, 1)
+tint_progress = Color(0.72046673, 0.72046775, 0.7204674, 1)

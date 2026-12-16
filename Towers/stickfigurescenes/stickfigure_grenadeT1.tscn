@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://brgfrmmtlqog7"]
+
+[ext_resource type="Script" uid="uid://dswhkicv4jets" path="res://Towers/stickfigure_grenade/stickfigure_grenade_t_1.gd" id="1_dx86o"]
+[ext_resource type="Texture2D" uid="uid://bveek157vow3j" path="res://Towers/stickfigure_grenade/stickfigure_grenade.png" id="2_7x7j5"]
+[ext_resource type="AudioStream" uid="uid://c1dghirigvi7a" path="res://SFX/YTSave.to_YouTube_Media_oEGO-PrQ3_4_Nuke-Sound-Effect_009_vbr.mp3" id="3_7x7j5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7b3c"]
+radius = 150.0
+
+[node name="stickfigure_grenadeT1" type="Node2D" unique_id=727054624]
+script = ExtResource("1_dx86o")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=1741656250]
+
+[node name="gun_sprite" type="Sprite2D" parent="Base" unique_id=2121097202]
+texture = ExtResource("2_7x7j5")
+
+[node name="Range" type="Area2D" parent="." unique_id=135405273]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=10389803]
+shape = SubResource("CircleShape2D_y7b3c")
+
+[node name="FireSound" type="AudioStreamPlayer" parent="." unique_id=213762785]
+stream = ExtResource("3_7x7j5")
+volume_db = -4.0
+
+[connection signal="body_entered" from="Range" to="." method="_on_range_body_entered"]
+[connection signal="body_exited" from="Range" to="." method="_on_range_body_exited"]

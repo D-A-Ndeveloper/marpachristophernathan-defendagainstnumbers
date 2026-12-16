@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7ro13nxm1gp6" path="res://Towers/stickfigure_pitchfork/stickfigure_pitchfork.gd" id="1_ib5f5"]
 [ext_resource type="Texture2D" uid="uid://cwjkrs5lmlad5" path="res://Towers/stickfigure_pitchfork/stickfigure_pitchfork.png" id="2_e11qn"]
+[ext_resource type="AudioStream" uid="uid://bkhuti5f3pfre" path="res://SFX/pitchforksfx.mp3" id="3_ewsd4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_epunl"]
 radius = 100.0
@@ -19,5 +20,9 @@ texture = ExtResource("2_e11qn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=1431431974]
 shape = SubResource("CircleShape2D_epunl")
 
+[node name="FireSound" type="AudioStreamPlayer" parent="." unique_id=1664168542]
+stream = ExtResource("3_ewsd4")
+volume_db = -6.0
+
 [connection signal="body_entered" from="Range" to="." method="_on_range_body_entered"]
-[connection signal="body_shape_exited" from="Range" to="." method="_on_range_body_shape_exited"]
+[connection signal="body_exited" from="Range" to="." method="_on_range_body_exited"]

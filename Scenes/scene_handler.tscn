@@ -2,8 +2,14 @@
 
 [ext_resource type="Script" uid="uid://drowcshoqxe7u" path="res://Scenes/scene_handler.gd" id="1_4dsqg"]
 [ext_resource type="PackedScene" uid="uid://cx851k4aev3qm" path="res://Scenes/main_menu.tscn" id="2_2axdk"]
+[ext_resource type="AudioStream" uid="uid://uduqstyypvr7" path="res://SFX/YTSave.to_YouTube_Media_uzElZJ7ejX0_Tower-Battles-Soundtrack-Lobby-Theme-2017-2018_005_vbr.mp3" id="2_r05y3"]
 
 [node name="SceneHandler" type="Node" unique_id=1041163749]
 script = ExtResource("1_4dsqg")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=1137867432]
+stream = ExtResource("2_r05y3")
+volume_db = 1.824
+autoplay = true
 
 [node name="MainMenu" parent="." unique_id=1639168962 instance=ExtResource("2_2axdk")]

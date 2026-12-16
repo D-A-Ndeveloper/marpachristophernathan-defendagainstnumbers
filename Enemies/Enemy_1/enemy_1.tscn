@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://d163p2eo42pu" path="res://Enemies/Enemy_1/enemy_1.gd" id="1_owwpj"]
 [ext_resource type="Texture2D" uid="uid://ctl4asag8vfc2" path="res://Enemies/Enemy_1/enemy1.png" id="2_64yy8"]
+[ext_resource type="Texture2D" uid="uid://wta8ve7mbsyp" path="res://Assets/UI_Images/HPbar.jpg" id="3_64yy8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epunl"]
 size = Vector2(26, 53)
 
 [node name="Enemy_1" type="PathFollow2D" unique_id=23494610]
 rotates = false
+loop = false
 script = ExtResource("1_owwpj")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=696159244]
@@ -19,3 +21,15 @@ texture = ExtResource("2_64yy8")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1809639331]
 position = Vector2(-3, 0.5)
 shape = SubResource("RectangleShape2D_epunl")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=2135463021]
+offset_left = -22.0
+offset_top = 29.0
+offset_right = 23.0
+offset_bottom = 36.0
+value = 50.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_64yy8")
+texture_progress = ExtResource("3_64yy8")
+tint_under = Color(0, 0, 0, 1)
+tint_progress = Color(0.72046673, 0.72046775, 0.7204674, 1)

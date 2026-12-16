@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+@onready var hp_bar = get_node("HUD/InfoBar/H/Control/HP")
 
 func set_tower_preview(tower_type, mouse_position):
 	
@@ -32,4 +33,11 @@ func update_tower_preview(new_position, color, range_color):
 		get_node("TowerPreview/Sprite2D").modulate = Color(range_color)
 		
 		
+func update_health_bar(base_health):
+	hp_bar.value = base_health
 	
+func update_money_label(amount):
+		$HUD/InfoBar/H/Money.text = str(amount)
+		
+func update_wave_label(amount):
+	$HUD/Wave.text = str(amount)

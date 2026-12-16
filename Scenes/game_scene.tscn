@@ -7,6 +7,21 @@
 [ext_resource type="Texture2D" uid="uid://cwjkrs5lmlad5" path="res://Towers/stickfigure_pitchfork/stickfigure_pitchfork.png" id="4_1ixah"]
 [ext_resource type="Texture2D" uid="uid://dthgrnnwvlf4l" path="res://Assets/UI_Images/Buildbar2.png" id="4_rgj8m"]
 [ext_resource type="Texture2D" uid="uid://cmvk1vfertn5y" path="res://Towers/stickfigure_gun/stickfigure_gun.png" id="5_1ixah"]
+[ext_resource type="Texture2D" uid="uid://bveek157vow3j" path="res://Towers/stickfigure_grenade/stickfigure_grenade.png" id="8_7iton"]
+[ext_resource type="Texture2D" uid="uid://wta8ve7mbsyp" path="res://Assets/UI_Images/HPbar.jpg" id="9_ikfsv"]
+[ext_resource type="AudioStream" uid="uid://cwc372q6i68b4" path="res://SFX/YTSave.to_YouTube_Media_jthE5swmSvY_Tobu-Amplified_009_vbr.mp3" id="10_5dgvu"]
+[ext_resource type="AudioStream" uid="uid://du7qc276ejk37" path="res://SFX/YTSave.to_YouTube_Media_9bnUWuAO0oU_FNAF-Kids-Cheering-Gaming-Sound-Effect-HD_009_vbr.mp3" id="11_uscyt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_epunl"]
+font_size = 22
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_d8wf0"]
+line_spacing = 3.03
+font_size = 23
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
 
 [node name="GameScene" type="Node2D" unique_id=1161502908]
 script = ExtResource("1_b6fju")
@@ -57,3 +72,125 @@ offset_top = 6.0
 offset_right = 69.0
 offset_bottom = 70.0
 texture = ExtResource("5_1ixah")
+
+[node name="stickfigure_grenade" type="TextureButton" parent="UI/HUD/BuildBar" unique_id=1303732541 groups=["build_buttons"]]
+layout_mode = 2
+texture_normal = ExtResource("3_fiftr")
+texture_hover = ExtResource("4_rgj8m")
+
+[node name="Icon" type="TextureRect" parent="UI/HUD/BuildBar/stickfigure_grenade" unique_id=853520606]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 67.0
+offset_bottom = 68.0
+texture = ExtResource("8_7iton")
+
+[node name="InfoBar" type="ColorRect" parent="UI/HUD" unique_id=51631418]
+self_modulate = Color(0.30588236, 0.30588236, 0.30588236, 0.68235296)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 4.0
+offset_right = 712.0
+offset_bottom = 62.0
+
+[node name="H" type="HBoxContainer" parent="UI/HUD/InfoBar" unique_id=1390349741]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 8.0
+offset_right = 451.0
+offset_bottom = 48.0
+accessibility_region = true
+
+[node name="Control" type="Control" parent="UI/HUD/InfoBar/H" unique_id=1974538834]
+layout_mode = 2
+
+[node name="Symbol2" type="Label" parent="UI/HUD/InfoBar/H/Control" unique_id=792453231]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 4.0
+offset_right = 279.0
+offset_bottom = 35.0
+text = "Base HP:"
+label_settings = SubResource("LabelSettings_epunl")
+
+[node name="HP" type="TextureProgressBar" parent="UI/HUD/InfoBar/H/Control" unique_id=1501503881]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 7.0
+offset_right = 452.0
+offset_bottom = 47.0
+size_flags_horizontal = 4
+value = 100.0
+texture_under = ExtResource("9_ikfsv")
+texture_progress = ExtResource("9_ikfsv")
+tint_under = Color(0.60784316, 0.60784316, 0.60784316, 0.60784316)
+tint_progress = Color(0.910402, 0.9234191, 0.9325967, 1)
+
+[node name="Symbol" type="Label" parent="UI/HUD/InfoBar/H" unique_id=224261670]
+layout_mode = 2
+text = "moneyyy: $"
+label_settings = SubResource("LabelSettings_epunl")
+
+[node name="Money" type="Label" parent="UI/HUD/InfoBar/H" unique_id=1555037417]
+layout_mode = 2
+text = "30"
+label_settings = SubResource("LabelSettings_epunl")
+
+[node name="Wavetext" type="Label" parent="UI/HUD" unique_id=960988590]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 14.0
+offset_right = 556.0
+offset_bottom = 69.0
+text = "Wave:"
+label_settings = SubResource("LabelSettings_d8wf0")
+
+[node name="Wave" type="Label" parent="UI/HUD" unique_id=66260389]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 14.0
+offset_right = 631.0
+offset_bottom = 69.0
+text = "0"
+label_settings = SubResource("LabelSettings_d8wf0")
+
+[node name="Prices" type="Control" parent="UI/HUD" unique_id=71319947]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Pitchforkprice" type="Label" parent="UI/HUD/Prices" unique_id=1157375649]
+layout_mode = 0
+offset_left = 1092.0
+offset_top = 1.0
+offset_right = 1161.0
+offset_bottom = 56.0
+text = "$15"
+label_settings = SubResource("LabelSettings_d8wf0")
+
+[node name="Gunprice" type="Label" parent="UI/HUD/Prices" unique_id=1733684634]
+layout_mode = 0
+offset_left = 1089.0
+offset_top = 65.0
+offset_right = 1158.0
+offset_bottom = 120.0
+text = "$40"
+label_settings = SubResource("LabelSettings_d8wf0")
+
+[node name="Grenadeprice" type="Label" parent="UI/HUD/Prices" unique_id=1354005077]
+layout_mode = 0
+offset_left = 1091.0
+offset_top = 135.0
+offset_right = 1160.0
+offset_bottom = 190.0
+text = "$80"
+label_settings = SubResource("LabelSettings_d8wf0")
+
+[node name="BackgroundMusicGame" type="AudioStreamPlayer2D" parent="." unique_id=65874563]
+stream = ExtResource("10_5dgvu")
+volume_db = -5.0
+autoplay = true
+
+[node name="WinSound" type="AudioStreamPlayer" parent="." unique_id=1429974665]
+stream = ExtResource("11_uscyt")
